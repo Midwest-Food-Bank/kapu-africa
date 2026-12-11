@@ -185,6 +185,20 @@
   @media (max-width:960px){.involve{grid-template-columns:1fr}.box{padding:34px 26px}}
   @media (max-width:520px){.row2{grid-template-columns:1fr}}
 
+
+  /* review mode (only with ?review in the link) */
+  .fb-btn{position:fixed;right:20px;bottom:20px;z-index:90;display:none;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .fb-btn svg{width:20px;height:20px;fill:currentColor}
+  .review .fb-btn{display:inline-flex}
+  .pick-bar{position:fixed;left:0;right:0;top:0;z-index:95;background:var(--ink);color:#fff;text-align:center;padding:12px 16px;font-weight:700;display:none}
+  .pick-bar button{margin-left:12px;background:#fff;color:var(--ink);border:0;border-radius:4px;padding:6px 12px;font-weight:800;cursor:pointer}
+  .picking .pick-bar{display:block}
+  .picking, .picking *{cursor:crosshair !important}
+  .picking .pick-hover{outline:3px dashed var(--red);outline-offset:3px}
+  .pin{position:absolute;z-index:80;width:30px;height:30px;margin:-30px 0 0 -15px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);pointer-events:none}
+  .pin b{display:block;transform:rotate(45deg);color:#fff;font-size:.8rem;text-align:center;line-height:26px}
+  .fb-where{background:var(--stone);border-left:4px solid var(--gold);padding:10px 12px;font-size:.9rem;border-radius:4px}
+
   /* footer */
   footer{background:var(--ink);color:#e8dfd2;padding:64px 0 30px;font-size:.95rem}
   .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
@@ -479,6 +493,20 @@
   <div class="give-body"><p>Our M-Pesa giving form is coming soon. Please check back, or <a href="#contact-form" class="open-contact" style="color:var(--red);font-weight:700">contact us</a> to give today.</p></div>
 </dialog>
 
+<!-- REVIEW MODE -->
+<button class="fb-btn" type="button" id="fb-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Leave feedback</button>
+<div class="pick-bar" id="pick-bar">Click the spot you want to comment on<button type="button" id="fb-cancel">Cancel</button></div>
+<dialog id="dlg-feedback" aria-labelledby="fb-title">
+  <div class="dlg-head"><div><h2 id="fb-title">Leave a Comment</h2><p>Your comment goes straight to the website team.</p></div><button class="x" aria-label="Close" data-close>×</button></div>
+  <form id="fb-form">
+    <div class="fb-where" id="fb-where"></div>
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Comment<textarea name="comment" required placeholder="What should change here?"></textarea></label>
+    <div class="msg" role="status"></div>
+    <button class="btn btn-red arrow" type="submit">Send comment</button>
+  </form>
+</dialog>
+
 <div class="weave-strip"></div>
 <footer id="contact">
   <div class="wrap">
@@ -520,6 +548,7 @@ const FORM_ENDPOINTS = {     // where each form sends its answers (e.g. a Formsp
   agency:  "",
   contact: "",
 };
+const FEEDBACK_ENDPOINT = ""; // review comments (only used when the link has ?review)
 /* ===== EVENTS: edit this list. Dates as YYYY-MM-DD. Past events hide automatically. =====
 */
 const EVENTS = [
@@ -589,6 +618,58 @@ document.querySelectorAll("form[data-form]").forEach(f => f.addEventListener("su
   } catch { msg.className = "msg err"; msg.textContent = "Sorry, that didn’t send. Please try again."; }
   btn.disabled = false;
 }));
+
+/* Review mode: click-to-comment, only when the link has ?review */
+if (/[?&]review\b/.test(location.search)) {
+  document.body.classList.add("review");
+  const dlg = document.getElementById("dlg-feedback"), form = document.getElementById("fb-form");
+  const msg = form.querySelector(".msg"), where = document.getElementById("fb-where");
+  let spot = null, hovered = null;
+  const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+                  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+  const pins = store.get("kapu-pins") || [];
+  const drawPin = (p, n) => { const el = document.createElement("div"); el.className = "pin"; el.style.left = p.x + "%"; el.style.top = p.y + "px"; el.innerHTML = "<b>" + n + "</b>"; document.body.appendChild(el); };
+  document.body.style.position = "relative";
+  pins.forEach((p, i) => drawPin(p, i + 1));
+  const nameIn = form.elements.name; nameIn.value = store.get("kapu-name") || "";
+
+  const stop = () => { document.body.classList.remove("picking"); hovered && hovered.classList.remove("pick-hover"); hovered = null; };
+  document.getElementById("fb-start").addEventListener("click", e => { e.stopPropagation(); document.body.classList.add("picking"); });
+  document.getElementById("fb-cancel").addEventListener("click", e => { e.stopPropagation(); stop(); });
+  document.addEventListener("mouseover", e => {
+    if (!document.body.classList.contains("picking") || e.target.closest(".pick-bar,.fb-btn")) return;
+    hovered && hovered.classList.remove("pick-hover"); hovered = e.target; hovered.classList.add("pick-hover");
+  });
+  document.addEventListener("click", e => {
+    if (!document.body.classList.contains("picking") || e.target.closest(".pick-bar,.fb-btn")) return;
+    e.preventDefault(); e.stopPropagation();
+    const t = e.target, sec = t.closest("section,header,footer,.banner,dialog");
+    const secName = sec ? (sec.querySelector("h1,h2")?.textContent || sec.id || sec.tagName).trim() : "Page";
+    const snippet = (t.alt || t.getAttribute("aria-label") || t.textContent || t.tagName).replace(/\s+/g, " ").trim().slice(0, 120);
+    spot = { section: secName, element: snippet, x: +(e.pageX / document.documentElement.scrollWidth * 100).toFixed(1), y: Math.round(e.pageY) };
+    stop();
+    where.textContent = "Section: " + secName + (snippet ? " — “" + snippet + "”" : "");
+    msg.className = "msg"; dlg.showModal(); (nameIn.value ? form.elements.comment : nameIn).focus();
+  }, true);
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!FEEDBACK_ENDPOINT) { msg.className = "msg err"; msg.textContent = "Comments aren’t connected yet."; return; }
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
+    const fd = new FormData();
+    fd.append("name", nameIn.value); fd.append("comment", form.elements.comment.value);
+    fd.append("section", spot.section); fd.append("clicked_on", spot.element);
+    fd.append("screen_width", window.innerWidth + "px"); fd.append("_subject", "Kapu site comment: " + spot.section);
+    try {
+      const r = await fetch(FEEDBACK_ENDPOINT, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+      if (!r.ok) throw 0;
+      store.set("kapu-name", nameIn.value);
+      pins.push({ x: spot.x, y: spot.y }); store.set("kapu-pins", pins); drawPin(spot, pins.length);
+      form.elements.comment.value = ""; dlg.close();
+    } catch { msg.className = "msg err"; msg.textContent = "Sorry, that didn’t send. Please try again."; }
+    btn.disabled = false;
+  });
+}
 </script>
 </body>
 </html>
