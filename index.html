@@ -205,6 +205,7 @@
   .pin{position:absolute;width:30px;height:30px;margin:-30px 0 0 -15px;padding:0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);cursor:pointer}
   .pin:hover,.pin:focus-visible{background:var(--red-dark);outline:none;box-shadow:0 0 0 3px var(--gold)}
   .pin.done{background:#8a8077;opacity:.8}
+  .who-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
   .pin b{display:block;transform:rotate(45deg);color:#fff;font-size:.8rem;text-align:center;line-height:26px}
   .th-list,.all-list{list-style:none;padding:18px 28px 0;display:grid;gap:12px}
   .th-list li{background:var(--stone);border-radius:4px;padding:12px 14px}
@@ -681,6 +682,10 @@ if (/[?&]review\b/.test(location.search)) {
   const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
                   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const COLORS = ["#b3121f","#1f6f8b","#2e7d32","#6a3fa0","#c06000","#0f766e","#a61e6e","#4e5d94","#7a5c00","#3b2418"];
+  const who = n => (n || "").trim().toLowerCase();
+  const colorFor = name => { const people = [...new Set(comments.map(c => who(c.name)))]; const i = people.indexOf(who(name)); return COLORS[(i < 0 ? people.length : i) % COLORS.length]; };
+  const dot = name => { const d = el("span", "who-dot"); d.style.background = colorFor(name); return d; };
   const when = t => new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
   const dlg = $("dlg-feedback"), form = $("fb-form"), msg = form.querySelector(".msg"), where = $("fb-where");
@@ -718,7 +723,7 @@ if (/[?&]review\b/.test(location.search)) {
     tops().forEach((c, i) => {
       if (c.resolved && !showResolved) return;
       const p = placeOf(c), pin = el("button", "pin" + (c.resolved ? " done" : ""));
-      pin.type = "button"; pin.style.left = p.x + "px"; pin.style.top = p.y + "px";
+      pin.type = "button"; if (!c.resolved) pin.style.background = colorFor(c.name); pin.style.left = p.x + "px"; pin.style.top = p.y + "px";
       pin.title = c.name + ": " + c.body.slice(0, 80); pin.setAttribute("aria-label", "Comment " + (i + 1));
       pin.appendChild(el("b", null, String(i + 1)));
       pin.addEventListener("click", e => { e.stopPropagation(); openThread(c.id); });
@@ -729,7 +734,8 @@ if (/[?&]review\b/.test(location.search)) {
     const list = $("all-list"); list.replaceChildren();
     tops().filter(c => showResolved || !c.resolved).forEach(c => {
       const li = el("li", c.resolved ? "done" : ""), b = el("button", "all-item"); b.type = "button";
-      b.append(el("span", "all-num", String(numOf(c.id))), el("strong", null, c.name), el("span", "all-sec", c.section || ""), el("span", "all-body", c.body));
+      const num = el("span", "all-num", String(numOf(c.id))); if (!c.resolved) num.style.background = colorFor(c.name);
+      b.append(num, el("strong", null, c.name), el("span", "all-sec", c.section || ""), el("span", "all-body", c.body));
       const n = replies(c.id).length; if (n) b.appendChild(el("span", "all-sec", n + (n === 1 ? " reply" : " replies")));
       b.addEventListener("click", () => { $("dlg-all").close(); const p = placeOf(c); scrollTo({ top: Math.max(0, p.y - 160), behavior: "smooth" }); openThread(c.id); });
       li.appendChild(b); list.appendChild(li);
@@ -761,7 +767,7 @@ if (/[?&]review\b/.test(location.search)) {
     $("th-where").textContent = (c.section || "") + (c.clicked_on ? " — “" + c.clicked_on + "”" : "");
     const list = $("th-list"); list.replaceChildren();
     [c, ...replies(c.id)].forEach(m => {
-      const li = el("li"); li.append(el("div", "th-meta", m.name + " · " + when(m.created_at)), el("p", null, m.body)); list.appendChild(li);
+      const li = el("li"), meta = el("div", "th-meta"); meta.append(dot(m.name), m.name + " · " + when(m.created_at)); li.append(meta, el("p", null, m.body)); list.appendChild(li);
     });
     $("th-status").textContent = c.resolved ? "Resolved by " + (c.resolved_by || "someone") + " · " + when(c.resolved_at) : "";
     $("th-resolve").textContent = c.resolved ? "Reopen" : "Resolve";
