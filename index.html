@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- review preview: remove at launch -->
+<title>Kapu Africa | Feeding Kenya</title>
+<meta name="claude:search" content="A one-page website for Kapu Africa, a food relief organization in Kenya. Visitors read about its meal program and drought relief, see stories and events, meet the team, and open popup forms to apply as a partner agency or send a message. Red, tan and brown on cream and white, with photos from Kenya.">
+<meta name="description" content="Kapu Africa provides free, locally made food to a network of nonprofit partners in Kenya, serving students, families and communities affected by drought.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#b3121f; --red-dark:#8e0d18;
+    --green:#3b2418; --ink:#24160f;
+    --gold:#c9b16f; --stone:#f5efe3; --white:#fff;
+    --radius:6px; --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:17px}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:"Lora",Georgia,serif;line-height:1.12}
+  h1{font-weight:700;font-size:clamp(2.4rem,5.5vw,4rem)}
+  h2{font-weight:700;font-size:clamp(1.9rem,3.6vw,2.8rem)}
+  h3{font-weight:600;font-size:1.35rem}
+  .eyebrow{display:inline-block;font-weight:700;font-size:.95rem;color:var(--red);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+  .lead{font-size:1.15rem;max-width:680px}
+  section{padding:96px 0;position:relative}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:4px;transition:transform .15s,background .15s;font-size:1rem}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+  .btn-outline{border:2px solid currentColor}
+  .btn-white{background:#fff;color:var(--ink)}
+  .arrow::after{content:"→";font-weight:900}
+
+  /* woven-basket texture: Kapu's own mark */
+  .weave{background-image:
+    repeating-linear-gradient(45deg,rgba(201,177,111,.13) 0 10px,transparent 10px 20px),
+    repeating-linear-gradient(-45deg,rgba(201,177,111,.13) 0 10px,transparent 10px 20px)}
+  .weave-strip{height:14px;background:
+    repeating-linear-gradient(90deg,var(--gold) 0 18px,var(--red) 18px 36px,var(--green) 36px 54px)}
+  body{overflow-x:hidden}
+
+  /* top banner */
+  .banner{background:var(--green);color:#fff;text-align:center;font-size:.95rem;padding:10px 16px}
+  .banner a{color:var(--gold);font-weight:800;margin-left:8px;text-decoration:none}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rgba(36,22,15,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:86px;gap:24px}
+  .brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+  .brand img.kapu{height:64px;width:auto}
+  .nav ul{display:flex;list-style:none;gap:30px;align-items:center}
+  .nav ul a{text-decoration:none;font-weight:600}
+  .nav ul a:hover{color:var(--red)}
+  .menu-btn{display:none;background:none;border:0;font-size:1.8rem;cursor:pointer;color:var(--ink)}
+
+  /* hero */
+  .hero{padding:0;background:var(--stone)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;min-height:600px}
+  .hero-copy{padding:90px 56px 90px max(24px,calc((100vw - var(--max))/2 + 24px));display:flex;flex-direction:column;justify-content:center;gap:22px}
+  .hero-copy h1 span{color:var(--red)}
+  .hero-photo{background:url(assets/hero.jpg) center/cover no-repeat}
+  .badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .badge{background:#fff;border-radius:14px;padding:14px 18px;border-left:4px solid var(--gold);min-width:150px}
+  .badge strong{display:block;font-family:"Lora",serif;font-size:1.5rem;font-weight:700;color:var(--red);line-height:1.1}
+  .badge small{font-weight:600;font-size:.85rem}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* meaning */
+  .meaning{text-align:center;color:#fff;background:linear-gradient(rgba(36,22,15,.86),rgba(36,22,15,.86)),url(assets/bg-full.webp) center/cover}
+  .meaning .eyebrow{color:var(--gold)}
+  .meaning .word{font-family:"Lora",serif;font-size:clamp(3rem,8vw,5.5rem);font-weight:700;color:#fff;line-height:1}
+  .meaning .trans{font-size:1.3rem;font-style:italic;margin:10px 0 26px;color:var(--gold)}
+  .meaning p{max-width:760px;margin:0 auto}
+
+  /* steps */
+  .steps-sec{background:var(--stone)}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .step{background:#fff;border-radius:var(--radius);padding:34px 30px;border-top:4px solid var(--gold)}
+  .step .num{width:52px;height:52px;border-radius:4px;background:var(--red);color:#fff;font-family:"Lora",serif;font-weight:700;font-size:1.4rem;display:grid;place-items:center;margin-bottom:18px}
+  .step h3{margin-bottom:8px}
+
+  /* programs */
+  .programs{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .card{border-radius:var(--radius);overflow:hidden;background:var(--stone);display:flex;flex-direction:column}
+  .card img{height:300px;width:100%;object-fit:cover}
+  .card .body{padding:30px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .card .tag{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+  .card a.more{margin-top:auto;font-weight:800;text-decoration:none;color:var(--red)}
+
+  /* stats */
+  .stats-sec{background:var(--green);color:#fff}
+  .stats-sec h2 span{color:var(--gold)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
+  .stat{border-top:3px solid var(--gold);padding-top:20px}
+  .stat strong{display:block;font-family:"Lora",serif;font-size:clamp(2.6rem,5vw,3.6rem);font-weight:700;line-height:1}
+  .stat span{display:block;font-weight:700;margin:8px 0 4px;color:var(--gold)}
+  .stat p{opacity:.85;font-size:.98rem}
+
+  /* 1-in banner */
+  .need{background:var(--red);color:#fff;text-align:center;padding:72px 0}
+  .need h2{max-width:820px;margin:0 auto 26px}
+
+  /* stories */
+  .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .story{text-decoration:none;border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(36,22,15,.10);transition:transform .15s}
+  .story:hover{transform:translateY(-4px)}
+  .story img{height:210px;width:100%;object-fit:cover}
+  .story div{padding:22px 24px 26px}
+  .story time{font-size:.85rem;font-weight:600;color:#666}
+  .story h3{font-size:1.15rem;margin-top:6px}
+
+  /* join */
+  .join{background:var(--stone)}
+  .join-box{background:var(--red);color:#fff;border-radius:var(--radius);padding:64px 56px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+  .join-box .btn-red{background:#fff;color:var(--red)}
+  .join-box .ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+
+
+  /* team contacts */
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .person{background:var(--stone);border-radius:var(--radius);padding:32px;display:flex;gap:24px;align-items:center}
+  .avatar{flex:none;width:96px;height:96px;border-radius:50%;background:#e4ddd0;overflow:hidden;display:grid;place-items:end center}
+  .avatar svg{width:80%;fill:#fff}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .person h3{margin-bottom:2px}
+  .person .role{font-weight:700;color:var(--green)}
+  .person ul{list-style:none;display:grid;gap:6px}
+  .person a{text-decoration:none;font-weight:600}
+  .person a:hover{color:var(--red)}
+  .todo{background:#ffe08a;padding:0 6px;border-radius:4px}
+
+
+  /* events */
+  .events{display:grid;gap:18px}
+  .event{background:#fff;border-radius:var(--radius);padding:24px 28px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center}
+  .event .date{width:78px;text-align:center;border-right:2px solid var(--stone);padding-right:22px}
+  .event .date b{display:block;font-family:"Lora",serif;font-size:2rem;font-weight:700;color:var(--red);line-height:1}
+  .event .date span{font-weight:800;text-transform:uppercase;font-size:.8rem;letter-spacing:.1em}
+  .event h3{font-size:1.2rem}
+  .event p{font-size:.95rem;color:#444}
+  .events .empty{background:#fff;border-radius:var(--radius);padding:30px;text-align:center;font-weight:600}
+  @media (max-width:960px){.event{grid-template-columns:auto 1fr}.event .btn{grid-column:1/-1;justify-self:start}}
+
+
+  /* get involved */
+  .involve{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .box{background:#fff;border-radius:var(--radius);padding:44px 40px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;border-top:4px solid var(--gold)}
+  .box.red{background:var(--red);color:#fff;border-top-color:var(--ink)}
+  .us{margin-top:26px;border:1px solid #e2d6bf;border-radius:var(--radius);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:.98rem}
+  .us p{max-width:720px}
+  .us .btn{padding:10px 20px;font-size:.92rem}
+  .fb{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--stone);color:var(--ink)}
+  .fb:hover{background:#1877f2;color:#fff}
+  .blank{display:inline-block;min-width:1.6em;border-bottom:3px solid currentColor;margin:0 .1em;vertical-align:baseline;height:.9em;opacity:.7}
+
+  /* popups */
+  button{font:inherit}
+  dialog{margin:auto;border:0;border-radius:var(--radius);padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(36,22,15,.6)}
+  .dlg-head{background:var(--stone);padding:24px 28px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:4px solid var(--gold)}
+  .dlg-head h2{font-size:1.6rem}
+  .dlg-head p{font-size:.95rem;margin-top:4px}
+  .x{background:none;border:0;font-size:1.8rem;line-height:1;cursor:pointer;color:var(--ink);padding:4px 8px}
+  dialog form{padding:24px 28px 28px;display:grid;gap:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:grid;gap:5px;font-weight:700;font-size:.92rem}
+  input,select,textarea{font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:1px solid #cfc3ad;border-radius:4px;background:#fff;color:var(--ink);width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  textarea{min-height:110px;resize:vertical}
+  .hp{position:absolute;left:-9999px}
+  .msg{font-weight:700;padding:12px 14px;border-radius:4px;display:none}
+  .msg.ok{display:block;background:#e7f3e8;color:#1f5d27}
+  .msg.err{display:block;background:#fbe9ea;color:var(--red-dark)}
+  dialog form .btn{justify-self:start;border:0;cursor:pointer}
+  .give-body{padding:24px 28px 28px;display:grid;gap:14px}
+  @media (max-width:960px){.involve{grid-template-columns:1fr}.box{padding:34px 26px}}
+  @media (max-width:520px){.row2{grid-template-columns:1fr}}
+
+  /* footer */
+  footer{background:var(--ink);color:#e8dfd2;padding:64px 0 30px;font-size:.95rem}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+  .foot .logo-chip{background:#fff;border-radius:14px;padding:12px 16px;display:inline-block;margin-bottom:16px}
+  .foot .logo-chip img{height:62px}
+  footer h4{color:#fff;font-weight:800;margin-bottom:12px}
+  footer ul{list-style:none;display:grid;gap:8px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--gold)}
+  .legal{border-top:1px solid #4a3528;margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.85rem;opacity:.8}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-photo{min-height:340px;border-bottom-left-radius:0;order:-1}
+    .hero-copy{padding:56px 24px}
+    .steps,.stats,.stories{grid-template-columns:1fr}
+    .programs,.team{grid-template-columns:1fr}
+    .join-box{grid-template-columns:1fr;padding:44px 30px}
+    .join-box .ctas{justify-content:flex-start}
+    .foot{grid-template-columns:1fr 1fr}
+    .nav ul{display:none;position:absolute;top:86px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;gap:16px;box-shadow:0 10px 20px rgba(0,0,34,.08)}
+    .nav ul.open{display:flex}
+    .menu-btn{display:block}
+    .meaning .word{font-size:2.8rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">Every $<span class="blank"></span> given becomes $<span class="blank"></span> in food for families in Kenya.<a href="#give" class="give">Give today →</a></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Kapu Africa home">
+      <img class="kapu" src="assets/kapu-logo.jpg" alt="Kapu Africa">
+    </a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <ul id="menu">
+      <li><a href="#about">Who We Are</a></li>
+      <li><a href="#programs">What We Do</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact-form" class="open-contact">Contact</a></li>
+      <li><a class="fb" href="https://www.facebook.com/profile.php?id=61578569885994" aria-label="Kapu Africa on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8z"/></svg></a></li>
+      <li><a class="btn btn-red give" href="#give">Donate</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Kapu Africa · Kenya</span>
+      <h1>Take Action and Help Us <span>Feed Kenya</span></h1>
+      <p class="lead">More than 18 million people in Kenya, including about 850,000 children, struggle to get enough food. Kapu Africa supports students, families and people affected by disasters with free, nutritious food.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-red arrow give" href="#give">Give with M-Pesa</a>
+        <a class="btn btn-outline" href="#programs">See Our Work</a>
+      </div>
+      <div class="badges">
+        <div class="badge"><strong>68</strong><small>Nonprofit partners</small></div>
+        <div class="badge"><strong>$<span class="blank"></span> = $<span class="blank"></span></strong><small>In food</small></div>
+        <div class="badge"><strong>Free</strong><small>To every partner</small></div>
+      </div>
+    </div>
+    <div class="hero-photo" role="img" aria-label="Women gathered for a Kapu Africa food distribution in Kenya"></div>
+  </div>
+</section>
+
+<!-- MEANING -->
+<section id="about" class="meaning">
+  <div class="wrap">
+    <span class="eyebrow">Who We Are</span>
+    <div class="word">Kapu Africa</div>
+    <div class="trans">In Swahili, “the collection basket of Africa.”</div>
+    <p class="lead">Kapu Africa exists to share the love of Christ by alleviating hunger and malnutrition and providing disaster relief in Kenya. We provide food free of charge to a trusted network of local nonprofit partners: schools, churches and ministries that get it to the people they serve.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps-sec">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">How It Works</span>
+        <h2>Food Made in Kenya,<br>for Kenya</h2>
+      </div>
+      <p class="lead" style="max-width:460px">Local sourcing, local packing and local partners keep every gift working hard close to home.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Source Locally</h3><p>Kapu Africa buys the ingredients for Tender Mercies meals from local suppliers in Kenya.</p></div>
+      <div class="step"><div class="num">2</div><h3>Package</h3><p>Ingredients are packaged into balanced, vitamin-enriched meals ready for distribution.</p></div>
+      <div class="step"><div class="num">3</div><h3>Distribute</h3><p>Food goes free of charge to 68 nonprofit partners, such as Ridgeways Baptist and Spread Truth.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">What We Do</span>
+        <h2>Hunger Relief and<br>Disaster Relief</h2>
+      </div>
+    </div>
+    <div class="programs">
+      <article class="card">
+        <img src="assets/tender-mercies.jpg" alt="Students in Kenya eating Tender Mercies meals">
+        <div class="body">
+          <span class="tag">Hunger Relief</span>
+          <h3>Tender Mercies</h3>
+          <p>Tender Mercies is a balanced meal of mixed grains, proteins, fiber and fat, enriched with vitamins and minerals. Its ingredients are sourced, purchased and packaged locally by Kapu Africa, then shared with partner schools, churches and ministries.</p>
+          <a class="more arrow" href="https://midwestfoodbank.org/blogs/tajizuri-school-feeding-program-kenya/">Every meal matters </a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/story-kenya-relief.webp" alt="Food distribution in a remote Kenyan community">
+        <div class="body">
+          <span class="tag">Disaster Relief</span>
+          <h3>Drought Response</h3>
+          <p>Much of East Africa has been living with the effects of severe drought. Kapu Africa brings food to remote communities, including recent relief in Isiolo and Turkana, so families can get through hard seasons.</p>
+          <a class="more arrow" href="https://midwestfoodbank.org/blogs/kenya-disaster-relief-isiolo-turkana/">Ready to respond </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-sec weave">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold)">Your Impact</span>
+    <h2>Every $<span class="blank"></span> Donation Becomes <span>$<span class="blank"></span> in Food</span></h2>
+    <div class="stats">
+      <div class="stat"><strong>68</strong><span>Nonprofit Partners</span><p>All food aid is distributed through Kapu Africa’s trusted partner network.</p></div>
+      <div class="stat"><strong>850k</strong><span>Children in Need</span><p>Children in Kenya who struggle to access enough food.</p></div>
+      <div class="stat"><strong>$0</strong><span>Cost to Partners</span><p>Every meal reaches our partners free of charge.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEED -->
+<section class="need">
+  <div class="wrap">
+    <h2>18 million people in Kenya struggle to access enough food.</h2>
+    <a class="btn btn-white arrow give" href="#give">Give with M-Pesa</a>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section id="stories">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Kindness in Action</span>
+        <h2>Stories from Kenya</h2>
+      </div>
+      <a class="btn btn-outline arrow" href="https://midwestfoodbank.org/blogs/">All Stories</a>
+    </div>
+    <div class="stories" id="story-grid">
+      <a class="story" href="https://midwestfoodbank.org/blogs/kapu-africa-global-leadership-summit/">
+        <img src="assets/story-leadership.webp" alt="">
+        <div><time>December 9, 2026</time><h3>Leadership Begins Where We Are</h3></div>
+      </a>
+      <a class="story" href="https://midwestfoodbank.org/blogs/kenya-disaster-relief-isiolo-turkana/">
+        <img src="assets/story-kenya-relief.webp" alt="">
+        <div><time>December 9, 2026</time><h3>Food and Faith Reach Remote Communities in Kenya</h3></div>
+      </a>
+      <a class="story" href="https://midwestfoodbank.org/blogs/tajizuri-school-feeding-program-kenya/">
+        <img src="assets/story-school.webp" alt="">
+        <div><time>December 9, 2026</time><h3>A Full Plate Opens the Door to Learning</h3></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="steps-sec">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Get Involved</span>
+        <h2>Upcoming Events</h2>
+      </div>
+    </div>
+    <div class="events" id="event-list"></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Our Team</span>
+        <h2>Meet the Team</h2>
+      </div>
+      <p class="lead" style="max-width:460px">The people leading Kapu Africa’s work in Kenya.</p>
+    </div>
+    <div class="team">
+      <div class="person">
+        <div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12"/><path d="M8 60c2-13 12-20 24-20s22 7 24 20z"/></svg></div>
+        <div>
+          <h3>Christine <span class="todo">LAST NAME</span></h3>
+          <div class="role"><span class="todo">TITLE</span></div>
+        </div>
+      </div>
+      <div class="person">
+        <div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12"/><path d="M8 60c2-13 12-20 24-20s22 7 24 20z"/></svg></div>
+        <div>
+          <h3>Godwin Matswa</h3>
+          <div class="role">Operations Manager</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section class="join">
+  <div class="wrap">
+    <div class="involve">
+      <div class="box red">
+        <h2>Become a Partner Agency</h2>
+        <p>Schools, churches and ministries in Kenya serving people facing hunger can apply to receive food from Kapu Africa.</p>
+        <a class="btn btn-white arrow open-agency" href="#agency-form">Agency Interest Form</a>
+      </div>
+      <div class="box">
+        <h2>Get in Touch</h2>
+        <p>Questions about our work, visiting or volunteering? Send us a message and our team will reply.</p>
+        <a class="btn btn-red arrow open-contact" href="#contact-form">Contact Us</a>
+      </div>
+    </div>
+    <div class="us">
+      <p><strong>Giving from the United States?</strong> Support Kapu Africa’s mission through Midwest Food Bank, our U.S. partner. Gifts are tax-deductible.</p>
+      <a class="btn btn-outline arrow" href="https://midwestfoodbank.org/locations/east-africa/">Give in U.S. dollars</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- POPUPS -->
+<dialog id="dlg-agency" aria-labelledby="agency-title">
+  <div class="dlg-head"><div><h2 id="agency-title">Agency Interest Form</h2><p>Tell us about your organization. We’ll be in touch about partnering with Kapu Africa.</p></div><button class="x" aria-label="Close" data-close>×</button></div>
+  <form data-form="agency">
+    <label>Organization name<input name="organization" required></label>
+    <div class="row2">
+      <label>Type of organization<select name="org_type" required><option value="">Choose…</option><option>School</option><option>Church</option><option>Ministry</option><option>Children’s home</option><option>Community group</option><option>Other</option></select></label>
+      <label>County<input name="county" required></label>
+    </div>
+    <label>Town or village<input name="town"></label>
+    <div class="row2">
+      <label>Contact person<input name="contact_name" required autocomplete="name"></label>
+      <label>Role / title<input name="contact_role"></label>
+    </div>
+    <div class="row2">
+      <label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="+254"></label>
+      <label>Email<input name="email" type="email" autocomplete="email"></label>
+    </div>
+    <label>About how many people do you serve each month?<input name="people_served" inputmode="numeric"></label>
+    <label>Tell us about your work and food needs<textarea name="message"></textarea></label>
+    <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="msg" role="status"></div>
+    <button class="btn btn-red arrow" type="submit">Submit</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-contact" aria-labelledby="contact-title">
+  <div class="dlg-head"><div><h2 id="contact-title">Contact Us</h2><p>Send a message to the Kapu Africa team.</p></div><button class="x" aria-label="Close" data-close>×</button></div>
+  <form data-form="contact">
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <div class="row2">
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+    </div>
+    <label>Message<textarea name="message" required></textarea></label>
+    <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="msg" role="status"></div>
+    <button class="btn btn-red arrow" type="submit">Send</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-give" aria-labelledby="give-title">
+  <div class="dlg-head"><div><h2 id="give-title">Give with M-Pesa</h2></div><button class="x" aria-label="Close" data-close>×</button></div>
+  <div class="give-body"><p>Our M-Pesa giving form is coming soon. Please check back, or <a href="#contact-form" class="open-contact" style="color:var(--red);font-weight:700">contact us</a> to give today.</p></div>
+</dialog>
+
+<div class="weave-strip"></div>
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="logo-chip"><img src="assets/kapu-logo.jpg" alt="Kapu Africa"></span>
+        <p>Kapu Africa, “the collection basket of Africa,” provides free food to nonprofit partners across Kenya.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="#contact-form" class="open-contact">Send us a message</a><br><a href="#agency-form" class="open-agency">Agency interest form</a></p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">Who We Are</a></li>
+          <li><a href="#programs">What We Do</a></li>
+          <li><a href="#stories">Stories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/profile.php?id=61578569885994">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Kapu Africa · U.S. donations are tax-deductible through Midwest Food Bank (EIN 41-2120170)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+/* ===== SETTINGS: fill these in ===== */
+const MPESA_URL = "";        // link to the M-Pesa giving form. Empty = shows a "coming soon" popup.
+const FORM_ENDPOINTS = {     // where each form sends its answers (e.g. a Formspree URL). Empty = not connected yet.
+  agency:  "",
+  contact: "",
+};
+/* ===== EVENTS: edit this list. Dates as YYYY-MM-DD. Past events hide automatically. =====
+*/
+const EVENTS = [
+  // { date: "2027-05-22", title: "Swing to Feed Golf Tournament", place: "Nairobi, Kenya",
+  //   note: "Our annual golf fundraiser for school feeding.", link: "https://midwestfoodbank.org/donate/" },
+];
+
+const WP = "https://midwestfoodbank.org/wp-json/wp/v2/posts";
+const EAST_AFRICA = 38; // "East Africa" category on midwestfoodbank.org
+const esc = t => { const d=document.createElement("div"); d.innerHTML=t; return d.textContent; };
+
+/* Stories: latest 3 East Africa posts; keeps the built-in cards if the blog can't be reached */
+fetch(`${WP}?categories=${EAST_AFRICA}&per_page=3&_embed=wp:featuredmedia&_fields=date,link,title,_links,_embedded`)
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(posts => {
+    if (!posts.length) return;
+    document.getElementById("story-grid").innerHTML = posts.map(p => {
+      const m = p._embedded?.["wp:featuredmedia"]?.[0];
+      const img = m?.media_details?.sizes?.medium_large?.source_url || m?.source_url || "";
+      const date = new Date(p.date).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+      return `<a class="story" href="${p.link}"><img src="${img}" alt=""><div><time>${date}</time><h3>${esc(p.title.rendered)}</h3></div></a>`;
+    }).join("");
+  }).catch(() => {});
+
+/* Events */
+function drawEvents(list){
+  const today = new Date().toISOString().slice(0,10);
+  const up = list.filter(e => e.date >= today).sort((a,b) => a.date.localeCompare(b.date));
+  const el = document.getElementById("event-list");
+  if (!up.length){ el.innerHTML = `<div class="empty">No events are scheduled right now. Follow Kapu Africa on <a href="https://www.facebook.com/profile.php?id=61578569885994" style="color:var(--red)">Facebook</a> for updates.</div>`; return; }
+  el.innerHTML = up.map(e => {
+    const d = new Date(e.date+"T12:00:00");
+    return `<div class="event"><div class="date"><span>${d.toLocaleDateString("en-US",{month:"short"})}</span><b>${d.getDate()}</b></div>
+      <div><h3>${e.title}</h3><p>${[e.place,e.note].filter(Boolean).join(" · ")}</p></div>
+      ${e.link ? `<a class="btn btn-red arrow" href="${e.link}">Details</a>` : ""}</div>`;
+  }).join("");
+}
+drawEvents(EVENTS);
+
+
+/* Donate buttons */
+document.querySelectorAll(".give").forEach(a => {
+  if (MPESA_URL) { a.href = MPESA_URL; a.target = "_blank"; a.rel = "noopener"; }
+  else a.addEventListener("click", e => { e.preventDefault(); document.getElementById("dlg-give").showModal(); });
+});
+
+/* Popups */
+const openDlg = id => e => { e.preventDefault(); document.querySelectorAll("dialog[open]").forEach(d => d.close()); document.getElementById(id).showModal(); };
+document.querySelectorAll(".open-agency").forEach(a => a.addEventListener("click", openDlg("dlg-agency")));
+document.querySelectorAll(".open-contact").forEach(a => a.addEventListener("click", openDlg("dlg-contact")));
+document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+if (location.hash === "#agency-form") document.getElementById("dlg-agency").showModal();
+if (location.hash === "#contact-form") document.getElementById("dlg-contact").showModal();
+
+/* Form sending */
+document.querySelectorAll("form[data-form]").forEach(f => f.addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = f.querySelector(".msg"), btn = f.querySelector("button[type=submit]");
+  const url = FORM_ENDPOINTS[f.dataset.form];
+  if (!url) { msg.className = "msg err"; msg.textContent = "This form isn’t connected yet. Please reach us on Facebook for now."; return; }
+  btn.disabled = true;
+  try {
+    const r = await fetch(url, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
+    if (!r.ok) throw 0;
+    f.reset(); msg.className = "msg ok"; msg.textContent = "Thank you! Your message was sent. We’ll be in touch soon.";
+  } catch { msg.className = "msg err"; msg.textContent = "Sorry, that didn’t send. Please try again."; }
+  btn.disabled = false;
+}));
+</script>
+</body>
+</html>
