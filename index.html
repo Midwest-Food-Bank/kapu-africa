@@ -205,6 +205,10 @@
   .pin{position:absolute;width:30px;height:30px;margin:-30px 0 0 -15px;padding:0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);cursor:pointer}
   .pin:hover,.pin:focus-visible{background:var(--red-dark);outline:none;box-shadow:0 0 0 3px var(--gold)}
   .pin.done{background:#8a8077;opacity:.8}
+  .as-who{display:none;font-size:.92rem}
+  .as-change{background:none;border:0;padding:0;color:var(--red);font-weight:700;text-decoration:underline;cursor:pointer}
+  form.known .as-who{display:block}
+  form.known .name-field{display:none}
   .who-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
   .pin b{display:block;transform:rotate(45deg);color:#fff;font-size:.8rem;text-align:center;line-height:26px}
   .th-list,.all-list{list-style:none;padding:18px 28px 0;display:grid;gap:12px}
@@ -535,7 +539,8 @@
   <div class="dlg-head"><div><h2 id="fb-title">Leave a Comment</h2><p>Everyone reviewing the site will see it.</p></div><button class="x" aria-label="Close" data-close>×</button></div>
   <form id="fb-form">
     <div class="fb-where" id="fb-where"></div>
-    <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+    <p class="as-who">Commenting as <strong class="as-name"></strong> · <button type="button" class="as-change">Change</button></p>
+    <label class="name-field">Your name<input name="name" required maxlength="80" autocomplete="name"></label>
     <label>Comment<textarea name="comment" required maxlength="2000" placeholder="What should change here?"></textarea></label>
     <div class="msg" role="status"></div>
     <button class="btn btn-red arrow" type="submit">Post comment</button>
@@ -546,7 +551,8 @@
   <ol class="th-list" id="th-list"></ol>
   <p class="th-status" id="th-status"></p>
   <form id="th-form">
-    <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+    <p class="as-who">Commenting as <strong class="as-name"></strong> · <button type="button" class="as-change">Change</button></p>
+    <label class="name-field">Your name<input name="name" required maxlength="80" autocomplete="name"></label>
     <label>Reply<textarea name="comment" required maxlength="2000"></textarea></label>
     <div class="msg" role="status"></div>
     <div class="th-actions"><button class="btn btn-red" type="submit">Reply</button><button class="btn btn-quiet" type="button" id="th-resolve">Resolve</button></div>
@@ -693,8 +699,15 @@ if (/[?&]review\b/.test(location.search)) {
   const layer = el("div", "pin-layer"); document.body.appendChild(layer);
   document.body.style.position = "relative";
   let comments = [], spot = null, hovered = null, openId = null, showResolved = store.get("kapu-show-resolved") || false;
-  [form.elements.name, tForm.elements.name].forEach(i => i.value = store.get("kapu-name") || "");
-  const remember = n => { store.set("kapu-name", n); form.elements.name.value = tForm.elements.name.value = n; };
+  const showName = () => {
+    const n = store.get("kapu-name") || "";
+    [form, tForm].forEach(f => { f.elements.name.value = n; f.querySelector(".as-name").textContent = n; f.classList.toggle("known", !!n); });
+  };
+  const remember = n => { store.set("kapu-name", n); showName(); };
+  showName();
+  document.querySelectorAll(".as-change").forEach(b => b.addEventListener("click", () => {
+    const f = b.closest("form"); f.classList.remove("known"); f.elements.name.select(); f.elements.name.focus();
+  }));
 
   /* Where a comment points: the clicked element, found again by its path from the nearest id */
   const cssPath = node => {
