@@ -187,16 +187,46 @@
 
 
   /* review mode (only with ?review in the link) */
-  .fb-btn{position:fixed;right:20px;bottom:20px;z-index:90;display:none;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .fb-bar{position:fixed;right:20px;bottom:20px;z-index:90;display:none;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .review .fb-bar{display:flex}
+  .fb-btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
   .fb-btn svg{width:20px;height:20px;fill:currentColor}
-  .review .fb-btn{display:inline-flex}
+  .fb-light{background:#fff;color:var(--ink)}
+  .fb-n{background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:.85rem}
+  .fb-off{background:#fbe9ea;color:var(--red-dark);font-weight:700;padding:8px 12px;border-radius:4px;font-size:.9rem}
+  .fb-off[hidden]{display:none}
   .pick-bar{position:fixed;left:0;right:0;top:0;z-index:95;background:var(--ink);color:#fff;text-align:center;padding:12px 16px;font-weight:700;display:none}
   .pick-bar button{margin-left:12px;background:#fff;color:var(--ink);border:0;border-radius:4px;padding:6px 12px;font-weight:800;cursor:pointer}
   .picking .pick-bar{display:block}
   .picking, .picking *{cursor:crosshair !important}
   .picking .pick-hover{outline:3px dashed var(--red);outline-offset:3px}
-  .pin{position:absolute;z-index:80;width:30px;height:30px;margin:-30px 0 0 -15px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);pointer-events:none}
+  .pin-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:80}
+  .picking .pin-layer{pointer-events:none}
+  .pin{position:absolute;width:30px;height:30px;margin:-30px 0 0 -15px;padding:0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);cursor:pointer}
+  .pin:hover,.pin:focus-visible{background:var(--red-dark);outline:none;box-shadow:0 0 0 3px var(--gold)}
+  .pin.done{background:#8a8077;opacity:.8}
   .pin b{display:block;transform:rotate(45deg);color:#fff;font-size:.8rem;text-align:center;line-height:26px}
+  .th-list,.all-list{list-style:none;padding:18px 28px 0;display:grid;gap:12px}
+  .th-list li{background:var(--stone);border-radius:4px;padding:12px 14px}
+  .th-list li+li{margin-left:20px;background:#fff;border:1px solid #e6dccb}
+  .th-list p{white-space:pre-wrap;margin-top:4px}
+  .th-meta{font-size:.82rem;font-weight:700;color:#7a6a5c}
+  .th-status{padding:10px 28px 0;font-size:.9rem;font-weight:700;color:#1f5d27}
+  .th-status:empty{display:none}
+  .th-actions{display:flex;gap:10px;flex-wrap:wrap}
+  dialog form .th-actions .btn{justify-self:auto}
+  .btn-quiet{background:var(--stone);color:var(--ink)}
+  .all-toggle{display:flex;align-items:center;gap:8px;padding:16px 28px 0;font-weight:600}
+  .all-toggle input{width:auto}
+  .all-list{padding-bottom:28px}
+  .all-item{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;width:100%;text-align:left;background:var(--stone);border:0;border-radius:4px;padding:12px 14px;cursor:pointer;color:var(--ink)}
+  .all-item:hover{outline:2px solid var(--gold)}
+  .all-item>*:not(.all-num){grid-column:2}
+  .all-num{grid-row:1/span 4;background:var(--red);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+  .all-list .done .all-num{background:#8a8077}
+  .all-sec{font-size:.82rem;color:#7a6a5c}
+  .all-body{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .all-empty{color:#7a6a5c}
   .fb-where{background:var(--stone);border-left:4px solid var(--gold);padding:10px 12px;font-size:.9rem;border-radius:4px}
 
   /* footer */
@@ -494,17 +524,37 @@
 </dialog>
 
 <!-- REVIEW MODE -->
-<button class="fb-btn" type="button" id="fb-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Leave feedback</button>
+<div class="fb-bar">
+  <span class="fb-off" id="fb-offline" hidden>Can’t reach comments</span>
+  <button class="fb-btn fb-light" type="button" id="fb-all">Comments <span class="fb-n" id="fb-count">0</span></button>
+  <button class="fb-btn" type="button" id="fb-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Add comment</button>
+</div>
 <div class="pick-bar" id="pick-bar">Click the spot you want to comment on<button type="button" id="fb-cancel">Cancel</button></div>
 <dialog id="dlg-feedback" aria-labelledby="fb-title">
-  <div class="dlg-head"><div><h2 id="fb-title">Leave a Comment</h2><p>Your comment goes straight to the website team.</p></div><button class="x" aria-label="Close" data-close>×</button></div>
+  <div class="dlg-head"><div><h2 id="fb-title">Leave a Comment</h2><p>Everyone reviewing the site will see it.</p></div><button class="x" aria-label="Close" data-close>×</button></div>
   <form id="fb-form">
     <div class="fb-where" id="fb-where"></div>
-    <label>Your name<input name="name" required autocomplete="name"></label>
-    <label>Comment<textarea name="comment" required placeholder="What should change here?"></textarea></label>
+    <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+    <label>Comment<textarea name="comment" required maxlength="2000" placeholder="What should change here?"></textarea></label>
     <div class="msg" role="status"></div>
-    <button class="btn btn-red arrow" type="submit">Send comment</button>
+    <button class="btn btn-red arrow" type="submit">Post comment</button>
   </form>
+</dialog>
+<dialog id="dlg-thread" aria-labelledby="th-title">
+  <div class="dlg-head"><div><h2 id="th-title">Comment <span id="th-num"></span></h2><p id="th-where"></p></div><button class="x" aria-label="Close" data-close>×</button></div>
+  <ol class="th-list" id="th-list"></ol>
+  <p class="th-status" id="th-status"></p>
+  <form id="th-form">
+    <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+    <label>Reply<textarea name="comment" required maxlength="2000"></textarea></label>
+    <div class="msg" role="status"></div>
+    <div class="th-actions"><button class="btn btn-red" type="submit">Reply</button><button class="btn btn-quiet" type="button" id="th-resolve">Resolve</button></div>
+  </form>
+</dialog>
+<dialog id="dlg-all" aria-labelledby="all-title">
+  <div class="dlg-head"><div><h2 id="all-title">All Comments</h2><p>Click one to jump to it.</p></div><button class="x" aria-label="Close" data-close>×</button></div>
+  <label class="all-toggle"><input type="checkbox" id="all-resolved"> Show resolved comments</label>
+  <ol class="all-list" id="all-list"></ol>
 </dialog>
 
 <div class="weave-strip"></div>
@@ -548,7 +598,10 @@ const FORM_ENDPOINTS = {     // where each form sends its answers (e.g. a Formsp
   agency:  "",
   contact: "",
 };
-const FEEDBACK_ENDPOINT = ""; // review comments (only used when the link has ?review)
+const REVIEW_DB = {          // live review comments (only used when the link has ?review). Public key: safe in the page.
+  url: "https://vqalchxjsifwfoquhsmr.supabase.co",
+  key: "sb_publishable_7mE6CkrN47wNavhGO9LK4Q_rvFbcQK1",
+};
 /* ===== EVENTS: edit this list. Dates as YYYY-MM-DD. Past events hide automatically. =====
 */
 const EVENTS = [
@@ -619,53 +672,160 @@ document.querySelectorAll("form[data-form]").forEach(f => f.addEventListener("su
   btn.disabled = false;
 }));
 
-/* Review mode: click-to-comment, only when the link has ?review */
+/* Review mode: live shared comments, only when the link has ?review */
 if (/[?&]review\b/.test(location.search)) {
   document.body.classList.add("review");
-  const dlg = document.getElementById("dlg-feedback"), form = document.getElementById("fb-form");
-  const msg = form.querySelector(".msg"), where = document.getElementById("fb-where");
-  let spot = null, hovered = null;
+  const $ = id => document.getElementById(id);
+  const api = (path, opts = {}) => fetch(REVIEW_DB.url + "/rest/v1/" + path, { ...opts,
+    headers: { apikey: REVIEW_DB.key, "Content-Type": "application/json", ...(opts.headers || {}) } });
   const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
                   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-  const pins = store.get("kapu-pins") || [];
-  const drawPin = (p, n) => { const el = document.createElement("div"); el.className = "pin"; el.style.left = p.x + "%"; el.style.top = p.y + "px"; el.innerHTML = "<b>" + n + "</b>"; document.body.appendChild(el); };
-  document.body.style.position = "relative";
-  pins.forEach((p, i) => drawPin(p, i + 1));
-  const nameIn = form.elements.name; nameIn.value = store.get("kapu-name") || "";
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const when = t => new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
+  const dlg = $("dlg-feedback"), form = $("fb-form"), msg = form.querySelector(".msg"), where = $("fb-where");
+  const thread = $("dlg-thread"), tForm = $("th-form"), tMsg = tForm.querySelector(".msg");
+  const layer = el("div", "pin-layer"); document.body.appendChild(layer);
+  document.body.style.position = "relative";
+  let comments = [], spot = null, hovered = null, openId = null, showResolved = store.get("kapu-show-resolved") || false;
+  [form.elements.name, tForm.elements.name].forEach(i => i.value = store.get("kapu-name") || "");
+  const remember = n => { store.set("kapu-name", n); form.elements.name.value = tForm.elements.name.value = n; };
+
+  /* Where a comment points: the clicked element, found again by its path from the nearest id */
+  const cssPath = node => {
+    const parts = [];
+    while (node && node !== document.body && node.nodeType === 1) {
+      if (node.id) { parts.unshift("#" + CSS.escape(node.id)); break; }
+      let i = 1, s = node; while ((s = s.previousElementSibling)) if (s.tagName === node.tagName) i++;
+      parts.unshift(node.tagName.toLowerCase() + ":nth-of-type(" + i + ")");
+      node = node.parentElement;
+    }
+    return parts.join(">");
+  };
+  const placeOf = c => {
+    let t = null; try { t = c.anchor && document.querySelector(c.anchor); } catch {}
+    const r = t && t.getBoundingClientRect();
+    if (r && r.width && r.height && !t.closest("dialog")) return { x: scrollX + r.left + c.ax * r.width, y: scrollY + r.top + c.ay * r.height };
+    return { x: c.page_x / 100 * document.documentElement.scrollWidth, y: c.page_y };
+  };
+
+  /* Pins and the comment list */
+  const tops = () => comments.filter(c => !c.parent_id);
+  const replies = id => comments.filter(c => c.parent_id === id);
+  const numOf = id => tops().findIndex(c => c.id === id) + 1;
+  const render = () => {
+    layer.replaceChildren();
+    tops().forEach((c, i) => {
+      if (c.resolved && !showResolved) return;
+      const p = placeOf(c), pin = el("button", "pin" + (c.resolved ? " done" : ""));
+      pin.type = "button"; pin.style.left = p.x + "px"; pin.style.top = p.y + "px";
+      pin.title = c.name + ": " + c.body.slice(0, 80); pin.setAttribute("aria-label", "Comment " + (i + 1));
+      pin.appendChild(el("b", null, String(i + 1)));
+      pin.addEventListener("click", e => { e.stopPropagation(); openThread(c.id); });
+      layer.appendChild(pin);
+    });
+    const open = tops().filter(c => !c.resolved).length;
+    $("fb-count").textContent = open;
+    const list = $("all-list"); list.replaceChildren();
+    tops().filter(c => showResolved || !c.resolved).forEach(c => {
+      const li = el("li", c.resolved ? "done" : ""), b = el("button", "all-item"); b.type = "button";
+      b.append(el("span", "all-num", String(numOf(c.id))), el("strong", null, c.name), el("span", "all-sec", c.section || ""), el("span", "all-body", c.body));
+      const n = replies(c.id).length; if (n) b.appendChild(el("span", "all-sec", n + (n === 1 ? " reply" : " replies")));
+      b.addEventListener("click", () => { $("dlg-all").close(); const p = placeOf(c); scrollTo({ top: Math.max(0, p.y - 160), behavior: "smooth" }); openThread(c.id); });
+      li.appendChild(b); list.appendChild(li);
+    });
+    if (!list.children.length) list.appendChild(el("li", "all-empty", showResolved ? "No comments yet." : "No open comments."));
+    $("all-resolved").checked = showResolved;
+    if (openId && thread.open) fillThread();
+  };
+
+  const load = async () => {
+    try {
+      const r = await api("review_comments?select=*&order=created_at.asc");
+      if (!r.ok) throw 0;
+      const next = await r.json();
+      if (JSON.stringify(next) !== JSON.stringify(comments)) { comments = next; render(); }
+      $("fb-offline").hidden = true;
+    } catch { $("fb-offline").hidden = false; }
+  };
+  load(); setInterval(() => { if (!document.hidden) load(); }, 8000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  let rt; const relayout = () => { clearTimeout(rt); rt = setTimeout(render, 150); };
+  addEventListener("resize", relayout); addEventListener("load", relayout);
+  new ResizeObserver(relayout).observe(document.body);
+
+  /* Thread popup: the comment, its replies, reply box, resolve */
+  const fillThread = () => {
+    const c = comments.find(x => x.id === openId); if (!c) return;
+    $("th-num").textContent = numOf(c.id);
+    $("th-where").textContent = (c.section || "") + (c.clicked_on ? " — “" + c.clicked_on + "”" : "");
+    const list = $("th-list"); list.replaceChildren();
+    [c, ...replies(c.id)].forEach(m => {
+      const li = el("li"); li.append(el("div", "th-meta", m.name + " · " + when(m.created_at)), el("p", null, m.body)); list.appendChild(li);
+    });
+    $("th-status").textContent = c.resolved ? "Resolved by " + (c.resolved_by || "someone") + " · " + when(c.resolved_at) : "";
+    $("th-resolve").textContent = c.resolved ? "Reopen" : "Resolve";
+  };
+  const openThread = id => { openId = id; tMsg.className = "msg"; fillThread(); if (!thread.open) thread.showModal(); };
+
+  const post = async row => {
+    const r = await api("review_comments", { method: "POST", body: JSON.stringify(row), headers: { Prefer: "return=minimal" } });
+    if (!r.ok) throw 0;
+  };
+  tForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = tForm.querySelector("button[type=submit]"); btn.disabled = true;
+    try {
+      await post({ parent_id: openId, name: tForm.elements.name.value.trim(), body: tForm.elements.comment.value.trim() });
+      remember(tForm.elements.name.value.trim()); tForm.elements.comment.value = ""; await load();
+    } catch { tMsg.className = "msg err"; tMsg.textContent = "Sorry, that didn’t send. Please try again."; }
+    btn.disabled = false;
+  });
+  $("th-resolve").addEventListener("click", async () => {
+    const c = comments.find(x => x.id === openId), who = tForm.elements.name.value.trim();
+    if (!who) { tMsg.className = "msg err"; tMsg.textContent = "Add your name first."; tForm.elements.name.focus(); return; }
+    try {
+      const r = await api("rpc/set_comment_resolved", { method: "POST", body: JSON.stringify({ comment_id: c.id, is_resolved: !c.resolved, by_name: who }) });
+      if (!r.ok) throw 0;
+      remember(who); await load(); if (!showResolved && comments.find(x => x.id === openId)?.resolved) thread.close();
+    } catch { tMsg.className = "msg err"; tMsg.textContent = "Sorry, that didn’t save. Please try again."; }
+  });
+
+  /* All comments popup */
+  $("fb-all").addEventListener("click", () => { render(); $("dlg-all").showModal(); });
+  $("all-resolved").addEventListener("change", e => { showResolved = e.target.checked; store.set("kapu-show-resolved", showResolved); render(); });
+
+  /* New comment: pick a spot, then write */
   const stop = () => { document.body.classList.remove("picking"); hovered && hovered.classList.remove("pick-hover"); hovered = null; };
-  document.getElementById("fb-start").addEventListener("click", e => { e.stopPropagation(); document.body.classList.add("picking"); });
-  document.getElementById("fb-cancel").addEventListener("click", e => { e.stopPropagation(); stop(); });
+  $("fb-start").addEventListener("click", e => { e.stopPropagation(); document.body.classList.add("picking"); });
+  $("fb-cancel").addEventListener("click", e => { e.stopPropagation(); stop(); });
+  const skip = t => t.closest(".pick-bar,.fb-bar,.pin-layer");
   document.addEventListener("mouseover", e => {
-    if (!document.body.classList.contains("picking") || e.target.closest(".pick-bar,.fb-btn")) return;
+    if (!document.body.classList.contains("picking") || skip(e.target)) return;
     hovered && hovered.classList.remove("pick-hover"); hovered = e.target; hovered.classList.add("pick-hover");
   });
   document.addEventListener("click", e => {
-    if (!document.body.classList.contains("picking") || e.target.closest(".pick-bar,.fb-btn")) return;
+    if (!document.body.classList.contains("picking") || skip(e.target)) return;
     e.preventDefault(); e.stopPropagation();
-    const t = e.target, sec = t.closest("section,header,footer,.banner,dialog");
-    const secName = sec ? (sec.querySelector("h1,h2")?.textContent || sec.id || sec.tagName).trim() : "Page";
+    const t = e.target, sec = t.closest("section,header,footer,.banner");
+    const secName = sec ? (sec.querySelector("h1,h2")?.textContent || sec.id || sec.tagName).replace(/\s+/g, " ").trim() : "Page";
     const snippet = (t.alt || t.getAttribute("aria-label") || t.textContent || t.tagName).replace(/\s+/g, " ").trim().slice(0, 120);
-    spot = { section: secName, element: snippet, x: +(e.pageX / document.documentElement.scrollWidth * 100).toFixed(1), y: Math.round(e.pageY) };
+    const r = t.getBoundingClientRect();
+    spot = { section: secName.slice(0, 200), clicked_on: snippet, anchor: cssPath(t).slice(0, 400),
+             ax: r.width ? +((e.clientX - r.left) / r.width).toFixed(3) : 0, ay: r.height ? +((e.clientY - r.top) / r.height).toFixed(3) : 0,
+             page_x: +(e.pageX / document.documentElement.scrollWidth * 100).toFixed(2), page_y: Math.round(e.pageY), screen_width: innerWidth };
     stop();
     where.textContent = "Section: " + secName + (snippet ? " — “" + snippet + "”" : "");
-    msg.className = "msg"; dlg.showModal(); (nameIn.value ? form.elements.comment : nameIn).focus();
+    msg.className = "msg"; dlg.showModal(); (form.elements.name.value ? form.elements.comment : form.elements.name).focus();
   }, true);
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    if (!FEEDBACK_ENDPOINT) { msg.className = "msg err"; msg.textContent = "Comments aren’t connected yet."; return; }
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
-    const fd = new FormData();
-    fd.append("name", nameIn.value); fd.append("comment", form.elements.comment.value);
-    fd.append("section", spot.section); fd.append("clicked_on", spot.element);
-    fd.append("screen_width", window.innerWidth + "px"); fd.append("_subject", "Kapu site comment: " + spot.section);
+    const name = form.elements.name.value.trim();
     try {
-      const r = await fetch(FEEDBACK_ENDPOINT, { method: "POST", body: fd, headers: { Accept: "application/json" } });
-      if (!r.ok) throw 0;
-      store.set("kapu-name", nameIn.value);
-      pins.push({ x: spot.x, y: spot.y }); store.set("kapu-pins", pins); drawPin(spot, pins.length);
-      form.elements.comment.value = ""; dlg.close();
+      await post({ ...spot, name, body: form.elements.comment.value.trim() });
+      remember(name); form.elements.comment.value = ""; dlg.close(); await load();
     } catch { msg.className = "msg err"; msg.textContent = "Sorry, that didn’t send. Please try again."; }
     btn.disabled = false;
   });
